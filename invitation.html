@@ -1,12 +1,14 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kerolous &amp; Merna | دعوة زفاف</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@300;400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,500&display=swap" rel="stylesheet">
-<style>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kerolous &amp; Merna | دعوة زفاف</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+      href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@300;400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,500&display=swap"
+      rel="stylesheet">
+    <style>
   :root{
     --ink: #0B3D2E;
     --ink-deep: #072921;
@@ -35,15 +37,104 @@
     pointer-events:none; z-index:0;
   }
 
-  .veil{
-    display:flex; align-items:center; justify-content:center;
-    min-height:100vh; background: var(--ink);
-    position: fixed; inset:0; z-index: 999;
-    transition: opacity 1.1s ease, visibility 1.1s ease;
-  }
-  .veil.hide{ opacity:0; visibility:hidden; }
-  .veil-cross{ width:64px; height:64px; animation: glow 1.8s ease-in-out infinite alternate; }
   @keyframes glow{ from{ opacity:.45; transform:scale(.94);} to{ opacity:1; transform:scale(1);} }
+
+  /* ---------- ENVELOPE INTRO ---------- */
+  .envelope-screen{
+    position: fixed; inset:0; z-index: 999;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:26px;
+    background: var(--ink);
+    background-image: radial-gradient(circle at 50% 40%, rgba(201,162,39,0.12), transparent 55%);
+    transition: opacity .9s ease, visibility .9s ease;
+  }
+  .envelope-screen.hide{ opacity:0; visibility:hidden; pointer-events:none; }
+
+  .envelope{
+    position: relative;
+    width: min(300px, 78vw);
+    height: min(205px, 53vw);
+    cursor: pointer;
+    perspective: 900px;
+  }
+  .envelope-back{
+    position:absolute; inset:0;
+    background: var(--cream-soft);
+    border: 1px solid rgba(201,162,39,.6);
+    border-radius: 3px;
+  }
+  .envelope-pocket{
+    position:absolute; left:0; right:0; bottom:0; height: 70%;
+    background: var(--cream-soft);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+    border-top: 1px solid rgba(201,162,39,.35);
+    z-index: 3;
+  }
+  .envelope-pocket::before, .envelope-pocket::after{
+    content:""; position:absolute; top:0; width:0; height:0;
+    border-style: solid;
+  }
+  .envelope-pocket::before{
+    left:0; border-width: 0 0 100% 50%; border-color: transparent transparent var(--cream-soft) transparent;
+  }
+  .envelope-pocket::after{
+    right:0; border-width: 100% 50% 0 0; border-color: var(--cream-soft) transparent transparent transparent;
+  }
+  .letter{
+    position:absolute; left:8%; right:8%; top:10%;
+    width: 84%; height: 78%;
+    background: var(--cream-soft);
+    border: 1px solid rgba(201,162,39,.5);
+    border-radius: 2px;
+    box-shadow: 0 -2px 10px rgba(0,0,0,.08);
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px;
+    z-index: 2;
+    transition: transform 1s cubic-bezier(.5,0,.2,1), opacity .9s ease .3s;
+  }
+  .letter-cross{ font-size: 22px; color: var(--gold); }
+  .letter-names{ font-family:'Aref Ruqaa', serif; font-size: 17px; color: var(--ink-deep); }
+  .letter-sub{ font-size: 11px; color: var(--wine); letter-spacing:.5px; }
+
+  .envelope-flap{
+    position:absolute; top:0; left:0; right:0; height: 60%;
+    background: var(--cream-soft);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    border-bottom: 123px solid rgba(201,162,39,.35);
+    transform-origin: top center;
+    transform-style: preserve-3d;
+    transition: transform 1s cubic-bezier(.6,0,.3,1);
+    z-index: 4;
+  }
+  .seal{
+    position:absolute; top: calc(60% - 20px); left:50%; transform: translate(-50%,0);
+    width: 40px; height:40px; border-radius:50%;
+    background: var(--wine); border: 1px solid var(--gold-light);
+    display:flex; align-items:center; justify-content:center;
+    z-index: 5; transition: opacity .4s ease, transform .4s ease;
+  }
+  .seal svg{ width:18px; height:18px; }
+
+  .envelope.opened .envelope-flap{ transform: rotateX(-180deg); z-index: 1; }
+  .envelope.opened .seal{ opacity:0; transform: translate(-50%,0) scale(.5); }
+  .envelope.opened .letter{ transform: translateY(-92%); }
+
+  .envelope-hint{
+    font-family:'Cairo'; font-size: 13px; letter-spacing:1px; color: var(--cream-soft);
+    opacity:.75; animation: bob 2.2s ease-in-out infinite;
+  }
+
+  /* ---------- MUSIC TOGGLE ---------- */
+  .music-toggle{
+    position: fixed; bottom: 22px; left: 22px; z-index: 500;
+    width: 46px; height:46px; border-radius:50%;
+    background: var(--ink-deep); border: 1px solid var(--gold);
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer; box-shadow: 0 4px 14px rgba(0,0,0,.18);
+    transition: transform .25s ease;
+  }
+  .music-toggle:hover{ transform: scale(1.06); }
+  .music-toggle svg{ width:19px; height:19px; }
+  .music-toggle.playing svg{ animation: pulse-note 1.4s ease-in-out infinite; }
+  @keyframes pulse-note{ 0%,100%{ opacity:1;} 50%{ opacity:.5;} }
 
   section{ position: relative; z-index:1; padding: 90px 24px; max-width: 720px; margin: 0 auto; }
 
@@ -66,21 +157,25 @@
     color: var(--wine);
     margin-bottom: 18px;
     opacity:0; animation: rise 1s ease forwards .2s;
+    animation-play-state: paused;
   }
   .eyebrow{
     font-family:'Cairo'; letter-spacing: 3px; font-size: 13px;
     color: var(--wine); font-weight:600; margin-bottom: 22px;
     opacity:0; animation: rise 1s ease forwards .35s;
+    animation-play-state: paused;
   }
   .verse{
     font-family:'Aref Ruqaa', serif; font-size: 17px; color: var(--ink);
     max-width: 440px; line-height: 2; margin-bottom: 34px;
     opacity:0; animation: rise 1s ease forwards .5s;
+    animation-play-state: paused;
   }
   .names{
     font-family:'Aref Ruqaa', serif; font-weight:700;
     font-size: clamp(46px, 11vw, 78px); line-height:1.25; color: var(--ink-deep);
     opacity:0; animation: rise 1.1s ease forwards .7s;
+    animation-play-state: paused;
   }
   .names .amp{ display:block; font-size: 0.42em; color: var(--gold); margin: 6px 0; }
   .names-en{
@@ -88,11 +183,17 @@
     font-size: 15px; letter-spacing: 3px; color: var(--ink);
     margin-top: 14px; opacity:.75;
     opacity:0; animation: rise 1s ease forwards .85s;
+    animation-play-state: paused;
   }
   .hero-sub{
     margin-top: 26px; font-size: 16px; color: var(--text);
     opacity:0; animation: rise 1s ease forwards 1s;
+    animation-play-state: paused;
     display:flex; align-items:center; gap: 14px; flex-wrap:wrap; justify-content:center;
+  }
+  body.revealed .welcome-en, body.revealed .eyebrow, body.revealed .verse,
+  body.revealed .names, body.revealed .names-en, body.revealed .hero-sub{
+    animation-play-state: running;
   }
   .hero-sub span.dot{ width:5px; height:5px; background: var(--gold); border-radius:50%; display:inline-block; }
   @keyframes rise{ from{ opacity:0; transform: translateY(16px);} to{ opacity:1; transform: translateY(0);} }
@@ -248,179 +349,309 @@
     .rsvp-btn{ min-width: 100%; }
   }
 </style>
-</head>
-<body>
+  </head>
+  <body>
 
-<div class="veil" id="veil">
-  <svg class="veil-cross" viewBox="0 0 64 64" fill="none">
-    <path d="M32 6 L32 58 M14 20 L50 20 M32 6 L32 20 M14 20 L14 30 Q14 36 20 36 L44 36 Q50 36 50 30 L50 20" stroke="#E7CE7C" stroke-width="2" fill="none"/>
-    <path d="M22 36 Q22 50 32 58 Q42 50 42 36" stroke="#E7CE7C" stroke-width="2" fill="none"/>
-  </svg>
-</div>
-
-<!-- HERO -->
-<section class="hero">
-  <div class="hero-frame"></div>
-  <div class="welcome-en">Welcome To Our Wedding</div>
-  <div class="eyebrow">بمعونة الرب</div>
-  <p class="verse">"مَنْ يَجِدْ زَوْجَةً يَجِدْ خَيْرًا، وَيَنَالُ رِضًى مِنَ الرَّبِّ"</p>
-  <h1 class="names">ميرنا<span class="amp">&amp;</span>كيرلس</h1>
-  <div class="names-en">KEROLOUS &amp; MERNA</div>
-  <div class="hero-sub">
-    <span>الأحد</span><span class="dot"></span><span>٦ سبتمبر ٢٠٢٦</span><span class="dot"></span><span>٧:٠٠ مساءً</span>
-  </div>
-  <div class="scroll-cue">
-    <span>مرر لأسفل</span>
-    <svg viewBox="0 0 24 24" fill="none" stroke="#0B3D2E" stroke-width="1.5"><path d="M12 4v16M6 14l6 6 6-6"/></svg>
-  </div>
-</section>
-
-<div class="divider"><div class="line"></div>
-  <svg viewBox="0 0 24 24" fill="none" stroke="#C9A227" stroke-width="1.4"><path d="M12 2v20M6 8h12M6 8v4a6 6 0 0012 0V8" stroke-linecap="round"/></svg>
-<div class="line"></div></div>
-
-<!-- معلومات الحفل -->
-<section class="blessing">
-  <h2 class="section-title">معلومات الحفل</h2>
-  <p>يشرفنا جدًا وجودكم معانا في أحلى يوم في حياتنا</p>
-  <div class="witnesses">
-    <div class="witness-card">
-      <div class="role">والد العريس</div>
-      <div class="name">الأستاذ عماد حلمي</div>
-    </div>
-    <div class="witness-card">
-      <div class="role">والد العروسة</div>
-      <div class="name">الأستاذ صمويل فوزي</div>
-    </div>
-  </div>
-</section>
-
-<div class="divider"><div class="line"></div>
-  <svg viewBox="0 0 24 24" fill="none" stroke="#C9A227" stroke-width="1.4"><path d="M12 2v20M6 8h12M6 8v4a6 6 0 0012 0V8" stroke-linecap="round"/></svg>
-<div class="line"></div></div>
-
-<!-- DETAILS -->
-<section class="details">
-  <h2 class="section-title">تفاصيل اليوم</h2>
-  <p class="section-sub">إكليل مقدس تعقبه سهرة عائلية دافئة</p>
-  <div class="timeline">
-    <div class="event">
-      <div class="event-marker">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#E7CE7C" stroke-width="1.6"><path d="M12 2v20M6 8h12M6 8v4a6 6 0 0012 0V8" stroke-linecap="round"/></svg>
+    <div class="envelope-screen" id="envelopeScreen">
+      <div class="envelope" id="envelope" onclick="openEnvelope()">
+        <div class="envelope-back"></div>
+        <div class="letter" id="letter">
+          <div class="letter-cross">✝</div>
+          <div class="letter-names">Kerolous &amp; Merna</div>
+          <div class="letter-sub">دعوة زفاف</div>
+        </div>
+        <div class="envelope-pocket"></div>
+        <div class="envelope-flap" id="envelopeFlap"></div>
+        <div class="seal" id="seal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#E7CE7C"
+            stroke-width="1.6">
+            <path d="M12 2v20M6 8h12M6 8v4a6 6 0 0012 0V8"
+              stroke-linecap="round" />
+          </svg>
+        </div>
       </div>
-      <div class="event-body">
-        <div class="event-time">٧:٠٠ مساءً</div>
-        <div class="event-name">إكليل الزواج</div>
-        <div class="event-desc">كنيسة مارجرجس - بهجورة<br>نتشرف بحضوركم لمشاركتنا سر الإكليل المقدس</div>
-        <a class="event-link" href="https://www.google.com/maps/search/كنيسة+مارجرجس+بهجورة" target="_blank">فتح الموقع على الخريطة ←</a>
+      <div class="envelope-hint">اضغط لفتح الدعوة</div>
+    </div>
+
+    <div class="music-toggle" id="musicToggle" onclick="toggleMusic()"
+      title="تشغيل الموسيقى">
+      <svg id="musicIcon" viewBox="0 0 24 24" fill="none" stroke="#E7CE7C"
+        stroke-width="1.7">
+        <path d="M9 18V5l12-2v13" stroke-linecap="round"
+          stroke-linejoin="round" />
+        <circle cx="6" cy="18" r="3" />
+        <circle cx="18" cy="16" r="3" />
+      </svg>
+    </div>
+    <audio id="bgMusic" preload="auto">
+      <source src="audio/ehsasy.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-frame"></div>
+      <div class="welcome-en">Welcome To Our Wedding</div>
+      <div class="eyebrow">بمعونة الرب</div>
+      <p
+        class="verse">"مَنْ يَجِدْ زَوْجَةً يَجِدْ خَيْرًا، وَيَنَالُ رِضًى مِنَ الرَّبِّ"</p>
+      <h1 class="names">كيرلس<span class="amp">&amp;</span>ميرنا</h1>
+      <div class="names-en">KEROLOUS &amp; MERNA</div>
+      <div class="hero-sub">
+        <span>الأحد</span><span class="dot"></span><span>٦ سبتمبر
+          ٢٠٢٦</span><span class="dot"></span><span>٧:٠٠ مساءً</span>
       </div>
-    </div>
-    <div class="event">
-      <div class="event-marker">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#E7CE7C" stroke-width="1.6"><path d="M4 21V10l8-6 8 6v11M4 21h16M9 21v-6h6v6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div class="scroll-cue">
+        <span>مرر لأسفل</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="#0B3D2E"
+          stroke-width="1.5"><path d="M12 4v16M6 14l6 6 6-6" /></svg>
       </div>
-      <div class="event-body">
-        <div class="event-time">٨:٠٠ مساءً</div>
-        <div class="event-name">حفل الاستقبال</div>
-        <div class="event-desc">نادي ضباط الشرطة - نجع حمادي<br>سهرة عائلية تليق بفرحتنا، نتشرف باحتفالكم معنا</div>
-        <a class="event-link" href="https://www.google.com/maps/search/نادي+ضباط+الشرطة+نجع+حمادي" target="_blank">فتح الموقع على الخريطة ←</a>
+    </section>
+
+    <div class="divider"><div class="line"></div>
+      <svg viewBox="0 0 24 24" fill="none" stroke="#C9A227"
+        stroke-width="1.4"><path d="M12 2v20M6 8h12M6 8v4a6 6 0 0012 0V8"
+          stroke-linecap="round" /></svg>
+      <div class="line"></div></div>
+
+    <!-- معلومات الحفل -->
+    <section class="blessing">
+      <h2 class="section-title">معلومات الحفل</h2>
+      <p>يشرفنا جدًا وجودكم معانا في أحلى يوم في حياتنا</p>
+      <div class="witnesses">
+        <div class="witness-card">
+          <div class="role">شاهد الفرح</div>
+          <div class="name">الأستاذ عماد حلمي</div>
+        </div>
+        <div class="witness-card">
+          <div class="role">شاهد الفرح</div>
+          <div class="name">الأستاذ صمويل فوزي</div>
+        </div>
       </div>
-    </div>
-  </div>
-</section>
+    </section>
 
-<!-- COUNTDOWN -->
-<section>
-  <div class="countdown-wrap">
-    <div class="countdown-label">باقي على فرحتنا</div>
-    <div class="countdown-grid" id="countdown">
-      <div class="count-box"><div class="count-num" id="cd-days">--</div><div class="count-cap">يوم</div></div>
-      <div class="count-box"><div class="count-num" id="cd-hours">--</div><div class="count-cap">ساعة</div></div>
-      <div class="count-box"><div class="count-num" id="cd-mins">--</div><div class="count-cap">دقيقة</div></div>
-      <div class="count-box"><div class="count-num" id="cd-secs">--</div><div class="count-cap">ثانية</div></div>
-    </div>
-  </div>
-</section>
+    <div class="divider"><div class="line"></div>
+      <svg viewBox="0 0 24 24" fill="none" stroke="#C9A227"
+        stroke-width="1.4"><path d="M12 2v20M6 8h12M6 8v4a6 6 0 0012 0V8"
+          stroke-linecap="round" /></svg>
+      <div class="line"></div></div>
 
-<!-- CALENDAR -->
-<section>
-  <h2 class="section-title" style="margin-bottom:28px">سبتمبر 2026</h2>
-  <div class="calendar-wrap">
-    <div class="cal-grid">
-      <div class="dow">إث</div><div class="dow">ثل</div><div class="dow">أر</div><div class="dow">خم</div><div class="dow">جم</div><div class="dow">سب</div><div class="dow">أح</div>
-      <div class="day blank"></div><div class="day">1</div><div class="day">2</div><div class="day">3</div><div class="day">4</div><div class="day">5</div><div class="day the-day">6</div>
-      <div class="day">7</div><div class="day">8</div><div class="day">9</div><div class="day">10</div><div class="day">11</div><div class="day">12</div><div class="day">13</div>
-      <div class="day">14</div><div class="day">15</div><div class="day">16</div><div class="day">17</div><div class="day">18</div><div class="day">19</div><div class="day">20</div>
-      <div class="day">21</div><div class="day">22</div><div class="day">23</div><div class="day">24</div><div class="day">25</div><div class="day">26</div><div class="day">27</div>
-      <div class="day">28</div><div class="day">29</div><div class="day">30</div>
-    </div>
-    <a class="add-cal" target="_blank"
-       href="https://www.google.com/calendar/render?action=TEMPLATE&text=%D8%B2%D9%81%D8%A7%D9%81%20%D9%83%D9%8A%D8%B1%D9%84%D8%B3%20%D9%88%D9%85%D9%8A%D8%B1%D9%86%D8%A7&dates=20260906T160000Z/20260906T210000Z&ctz=Africa/Cairo&details=%D9%8A%D8%B3%D8%B9%D8%AF%D9%86%D8%A7%20%D8%AF%D8%B9%D9%88%D8%AA%D9%83%D9%85%20%D9%84%D8%AD%D8%B6%D9%88%D8%B1%20%D8%A5%D9%83%D9%84%D9%8A%D9%84%20%D9%88%D8%AD%D9%81%D9%84%20%D8%B2%D9%81%D8%A7%D9%81%20%D9%83%D9%8A%D8%B1%D9%84%D8%B3%20%D9%88%D9%85%D9%8A%D8%B1%D9%86%D8%A7&location=%D9%86%D8%AC%D8%B9%20%D8%AD%D9%85%D8%A7%D8%AF%D9%8A">
-      + أضف إلى التقويم
-    </a>
-  </div>
-</section>
+    <!-- DETAILS -->
+    <section class="details">
+      <h2 class="section-title">تفاصيل اليوم</h2>
+      <p class="section-sub">إكليل مقدس تعقبه سهرة عائلية دافئة</p>
+      <div class="timeline">
+        <div class="event">
+          <div class="event-marker">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#E7CE7C"
+              stroke-width="1.6"><path d="M12 2v20M6 8h12M6 8v4a6 6 0 0012 0V8"
+                stroke-linecap="round" /></svg>
+          </div>
+          <div class="event-body">
+            <div class="event-time">٧:٠٠ مساءً</div>
+            <div class="event-name">إكليل الزواج</div>
+            <div class="event-desc">كنيسة مارجرجس - بهجورة<br>نتشرف بحضوركم
+              لمشاركتنا سر الإكليل المقدس</div>
+            <a class="event-link"
+              href="https://www.google.com/maps/search/كنيسة+مارجرجس+بهجورة"
+              target="_blank">فتح الموقع على الخريطة ←</a>
+          </div>
+        </div>
+        <div class="event">
+          <div class="event-marker">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#E7CE7C"
+              stroke-width="1.6"><path
+                d="M4 21V10l8-6 8 6v11M4 21h16M9 21v-6h6v6"
+                stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </div>
+          <div class="event-body">
+            <div class="event-time">٨:٠٠ مساءً</div>
+            <div class="event-name">حفل الاستقبال</div>
+            <div class="event-desc">نادي ضباط الشرطة - نجع حمادي<br>سهرة عائلية
+              تليق بفرحتنا، نتشرف باحتفالكم معنا</div>
+            <a class="event-link"
+              href="https://www.google.com/maps/search/نادي+ضباط+الشرطة+نجع+حمادي"
+              target="_blank">فتح الموقع على الخريطة ←</a>
+          </div>
+        </div>
+      </div>
+    </section>
 
-<div class="divider"><div class="line"></div>
-  <svg viewBox="0 0 24 24" fill="none" stroke="#C9A227" stroke-width="1.4"><path d="M12 2v20M6 8h12M6 8v4a6 6 0 0012 0V8" stroke-linecap="round"/></svg>
-<div class="line"></div></div>
+    <!-- COUNTDOWN -->
+    <section>
+      <div class="countdown-wrap">
+        <div class="countdown-label">باقي على فرحتنا</div>
+        <div class="countdown-grid" id="countdown">
+          <div class="count-box"><div class="count-num"
+              id="cd-days">--</div><div class="count-cap">يوم</div></div>
+          <div class="count-box"><div class="count-num"
+              id="cd-hours">--</div><div class="count-cap">ساعة</div></div>
+          <div class="count-box"><div class="count-num"
+              id="cd-mins">--</div><div class="count-cap">دقيقة</div></div>
+          <div class="count-box"><div class="count-num"
+              id="cd-secs">--</div><div class="count-cap">ثانية</div></div>
+        </div>
+      </div>
+    </section>
 
-<!-- RSVP -->
-<section class="rsvp">
-  <h2 class="section-title">تأكيد الحضور</h2>
-  <p>حضوركم شرف عظيم لنا. نرجو تأكيد الحضور حتى نتمكن من إعداد أجمل استقبال لكم</p>
-  <div class="rsvp-form">
-    <input type="text" id="rsvpName" placeholder="اسمك">
-    <div class="rsvp-btns">
-      <button class="rsvp-btn primary" onclick="rsvp(true)">سأكون حاضرًا</button>
-      <button class="rsvp-btn" onclick="rsvp(false)">عذرًا، لن أتمكن</button>
-    </div>
-    <div class="rsvp-status" id="rsvpStatus"></div>
-  </div>
-</section>
+    <!-- CALENDAR -->
+    <section>
+      <h2 class="section-title" style="margin-bottom:28px">سبتمبر 2026</h2>
+      <div class="calendar-wrap">
+        <div class="cal-grid">
+          <div class="dow">إث</div><div class="dow">ثل</div><div
+            class="dow">أر</div><div class="dow">خم</div><div
+            class="dow">جم</div><div class="dow">سب</div><div
+            class="dow">أح</div>
+          <div class="day blank"></div><div class="day">1</div><div
+            class="day">2</div><div class="day">3</div><div
+            class="day">4</div><div class="day">5</div><div
+            class="day the-day">6</div>
+          <div class="day">7</div><div class="day">8</div><div
+            class="day">9</div><div class="day">10</div><div
+            class="day">11</div><div class="day">12</div><div
+            class="day">13</div>
+          <div class="day">14</div><div class="day">15</div><div
+            class="day">16</div><div class="day">17</div><div
+            class="day">18</div><div class="day">19</div><div
+            class="day">20</div>
+          <div class="day">21</div><div class="day">22</div><div
+            class="day">23</div><div class="day">24</div><div
+            class="day">25</div><div class="day">26</div><div
+            class="day">27</div>
+          <div class="day">28</div><div class="day">29</div><div
+            class="day">30</div>
+        </div>
+        <a class="add-cal" target="_blank"
+          href="https://www.google.com/calendar/render?action=TEMPLATE&text=%D8%B2%D9%81%D8%A7%D9%81%20%D9%83%D9%8A%D8%B1%D9%84%D8%B3%20%D9%88%D9%85%D9%8A%D8%B1%D9%86%D8%A7&dates=20260906T160000Z/20260906T210000Z&ctz=Africa/Cairo&details=%D9%8A%D8%B3%D8%B9%D8%AF%D9%86%D8%A7%20%D8%AF%D8%B9%D9%88%D8%AA%D9%83%D9%85%20%D9%84%D8%AD%D8%B6%D9%88%D8%B1%20%D8%A5%D9%83%D9%84%D9%8A%D9%84%20%D9%88%D8%AD%D9%81%D9%84%20%D8%B2%D9%81%D8%A7%D9%81%20%D9%83%D9%8A%D8%B1%D9%84%D8%B3%20%D9%88%D9%85%D9%8A%D8%B1%D9%86%D8%A7&location=%D9%86%D8%AC%D8%B9%20%D8%AD%D9%85%D8%A7%D8%AF%D9%8A">
+          + أضف إلى التقويم
+        </a>
+      </div>
+    </section>
 
-<!-- LOCATION -->
-<section>
-  <h2 class="section-title">مكان الاستقبال</h2>
-  <div class="location-card">
-    <div class="loc-name">نادي ضباط الشرطة</div>
-    <div class="loc-desc">نجع حمادي، محافظة قنا</div>
-    <a class="add-cal" href="https://www.google.com/maps/search/نادي+ضباط+الشرطة+نجع+حمادي" target="_blank" style="display:inline-block">فتح على خرائط جوجل ←</a>
-  </div>
-</section>
+    <div class="divider"><div class="line"></div>
+      <svg viewBox="0 0 24 24" fill="none" stroke="#C9A227"
+        stroke-width="1.4"><path d="M12 2v20M6 8h12M6 8v4a6 6 0 0012 0V8"
+          stroke-linecap="round" /></svg>
+      <div class="line"></div></div>
 
-<div class="divider"><div class="line"></div>
-  <svg viewBox="0 0 24 24" fill="none" stroke="#C9A227" stroke-width="1.4"><path d="M12 2v20M6 8h12M6 8v4a6 6 0 0012 0V8" stroke-linecap="round"/></svg>
-<div class="line"></div></div>
+    <!-- RSVP -->
+    <section class="rsvp">
+      <h2 class="section-title">تأكيد الحضور</h2>
+      <p>حضوركم شرف عظيم لنا. نرجو تأكيد الحضور حتى نتمكن من إعداد أجمل استقبال
+        لكم</p>
+      <div class="rsvp-form">
+        <input type="text" id="rsvpName" placeholder="اسمك">
+        <div class="rsvp-btns">
+          <button class="rsvp-btn primary" onclick="rsvp(true)">سأكون
+            حاضرًا</button>
+          <button class="rsvp-btn" onclick="rsvp(false)">عذرًا، لن
+            أتمكن</button>
+        </div>
+        <div class="rsvp-status" id="rsvpStatus"></div>
+      </div>
+    </section>
 
-<!-- GUESTBOOK -->
-<section>
-  <h2 class="section-title">سجل التهاني</h2>
-  <p class="section-sub">اتركوا لنا كلمة حب تفرحنا بيها</p>
-  <div class="gb-form">
-    <input type="text" id="gbName" placeholder="اسمك">
-    <textarea id="gbMsg" rows="3" placeholder="اكتب تهنئتك هنا..."></textarea>
-    <button class="gb-submit" onclick="addGreeting()">إرسال التهنئة</button>
-  </div>
-  <div class="gb-list" id="gbList">
-    <div class="gb-empty" id="gbEmpty">كن أول من يكتب تهنئة 🌿</div>
-  </div>
-  <p class="gb-hint">ملحوظة: التهاني تظهر في هذه الجلسة فقط على هذا الجهاز، ولا تُشارك تلقائيًا مع باقي الضيوف ما لم يتم ربط الصفحة بقاعدة بيانات فعلية.</p>
-</section>
+    <!-- LOCATION -->
+    <section>
+      <h2 class="section-title">مكان الاستقبال</h2>
+      <div class="location-card">
+        <div class="loc-name">نادي ضباط الشرطة</div>
+        <div class="loc-desc">نجع حمادي، محافظة قنا</div>
+        <a class="add-cal"
+          href="https://www.google.com/maps/search/نادي+ضباط+الشرطة+نجع+حمادي"
+          target="_blank" style="display:inline-block">فتح على خرائط جوجل ←</a>
+      </div>
+    </section>
 
-<footer>
-  <svg class="cross" viewBox="0 0 64 64" fill="none">
-    <path d="M32 6 L32 58 M14 20 L50 20 M32 6 L32 20 M14 20 L14 30 Q14 36 20 36 L44 36 Q50 36 50 30 L50 20" stroke="#0B3D2E" stroke-width="2" fill="none"/>
-    <path d="M22 36 Q22 50 32 58 Q42 50 42 36" stroke="#0B3D2E" stroke-width="2" fill="none"/>
-  </svg>
-  <div class="fnames">كيرلس وميرنا</div>
-  <div class="fdate">٦ . ٩ . ٢٠٢٦</div>
-</footer>
+    <div class="divider"><div class="line"></div>
+      <svg viewBox="0 0 24 24" fill="none" stroke="#C9A227"
+        stroke-width="1.4"><path d="M12 2v20M6 8h12M6 8v4a6 6 0 0012 0V8"
+          stroke-linecap="round" /></svg>
+      <div class="line"></div></div>
 
-<script>
-  window.addEventListener('load', () => {
-    setTimeout(() => document.getElementById('veil').classList.add('hide'), 500);
+    <!-- GUESTBOOK -->
+    <section>
+      <h2 class="section-title">سجل التهاني</h2>
+      <p class="section-sub">اتركوا لنا كلمة حب تفرحنا بيها</p>
+      <div class="gb-form">
+        <input type="text" id="gbName" placeholder="اسمك">
+        <textarea id="gbMsg" rows="3"
+          placeholder="اكتب تهنئتك هنا..."></textarea>
+        <button class="gb-submit" onclick="addGreeting()">إرسال التهنئة</button>
+      </div>
+      <div class="gb-list" id="gbList">
+        <div class="gb-empty" id="gbEmpty">كن أول من يكتب تهنئة 🌿</div>
+      </div>
+      <p class="gb-hint">ملحوظة: التهاني تظهر في هذه الجلسة فقط على هذا الجهاز،
+        ولا تُشارك تلقائيًا مع باقي الضيوف ما لم يتم ربط الصفحة بقاعدة بيانات
+        فعلية.</p>
+    </section>
+
+    <footer>
+      <svg class="cross" viewBox="0 0 64 64" fill="none">
+        <path
+          d="M32 6 L32 58 M14 20 L50 20 M32 6 L32 20 M14 20 L14 30 Q14 36 20 36 L44 36 Q50 36 50 30 L50 20"
+          stroke="#0B3D2E" stroke-width="2" fill="none" />
+        <path d="M22 36 Q22 50 32 58 Q42 50 42 36" stroke="#0B3D2E"
+          stroke-width="2" fill="none" />
+      </svg>
+      <div class="fnames">كيرلس وميرنا</div>
+      <div class="fdate">٦ . ٩ . ٢٠٢٦</div>
+    </footer>
+
+    <script>
+  document.body.style.overflow = 'hidden'; // lock scroll until envelope opens
+
+  function openEnvelope(){
+    const envelope = document.getElementById('envelope');
+    if(envelope.classList.contains('opened')) return;
+    envelope.classList.add('opened');
+
+    // try to start music right on the user's click (preserves the gesture)
+    const music = document.getElementById('bgMusic');
+    startMusicFromClip();
+
+    setTimeout(() => {
+      document.getElementById('envelopeScreen').classList.add('hide');
+      document.body.classList.add('revealed');
+      document.body.style.overflow = '';
+    }, 1300);
+  }
+
+  // Play only from this point (in seconds) to the end, then loop back to this point
+  const SONG_START_SECONDS = 20;
+
+  function startMusicFromClip(){
+    const music = document.getElementById('bgMusic');
+    // call play() immediately, inside the click, so browsers (esp. iPhone Safari)
+    // don't block it — then jump to the 20s mark as soon as we're able to.
+    const applyStart = () => { music.currentTime = SONG_START_SECONDS; };
+    if(music.readyState >= 1){
+      applyStart();
+    } else {
+      music.addEventListener('loadedmetadata', applyStart, { once: true });
+    }
+    music.play().then(() => setMusicState(true)).catch(() => setMusicState(false));
+  }
+
+  document.getElementById('bgMusic').addEventListener('ended', () => {
+    startMusicFromClip();
   });
+
+  function setMusicState(playing){
+    document.getElementById('musicToggle').classList.toggle('playing', playing);
+  }
+
+  function toggleMusic(){
+    const music = document.getElementById('bgMusic');
+    if(music.paused){
+      if(music.currentTime < SONG_START_SECONDS){ music.currentTime = SONG_START_SECONDS; }
+      music.play().then(() => setMusicState(true)).catch(() => {});
+    } else {
+      music.pause();
+      setMusicState(false);
+    }
+  }
 
   // Countdown to Sept 6, 2026, 7:00 PM Cairo time (church ceremony)
   const weddingDate = new Date('2026-09-06T19:00:00+03:00').getTime();
@@ -478,5 +709,5 @@
   }
 </script>
 
-</body>
+  </body>
 </html>
