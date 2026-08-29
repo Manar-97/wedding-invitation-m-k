@@ -14,17 +14,14 @@ function openEnvelope() {
   document.body.style.overflow = '';
 }
 
-const SONG_START_SECONDS = 20;
-
 function startMusicFromClip() {
   const music = document.getElementById('bgMusic');
-  const applyStart = () => { music.currentTime = SONG_START_SECONDS; };
-  if (music.readyState >= 1) {
-    applyStart();
-  } else {
-    music.addEventListener('loadedmetadata', applyStart, { once: true });
-  }
-  music.play().then(() => setMusicState(true)).catch(() => setMusicState(false));
+
+  music.currentTime = 0;
+
+  music.play()
+    .then(() => setMusicState(true))
+    .catch(() => setMusicState(false));
 }
 
 document.getElementById('bgMusic').addEventListener('ended', () => {
@@ -32,14 +29,20 @@ document.getElementById('bgMusic').addEventListener('ended', () => {
 });
 
 function setMusicState(playing) {
-  document.getElementById('musicToggle').classList.toggle('playing', playing);
+  document
+    .getElementById('musicToggle')
+    .classList.toggle('playing', playing);
 }
 
 function toggleMusic() {
   const music = document.getElementById('bgMusic');
+
   if (music.paused) {
-    if (music.currentTime < SONG_START_SECONDS) { music.currentTime = SONG_START_SECONDS; }
-    music.play().then(() => setMusicState(true)).catch(() => { });
+    music.currentTime = 0;
+
+    music.play()
+      .then(() => setMusicState(true))
+      .catch(() => { });
   } else {
     music.pause();
     setMusicState(false);
